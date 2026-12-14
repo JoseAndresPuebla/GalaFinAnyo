@@ -1,0 +1,256 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   Velvet Burgundy & Champagne Gold Design System
+   Single-hue warm burgundy neutrals (344deg) + champagne gold (41deg).
+   All gradients use eased multi-stop curves; shadows are burgundy-tinted.
+   ========================================================================== */
+
+:root {
+  /* Single-hue burgundy neutral scale */
+  --velvet-950: #14060a;
+  --velvet-900: #1c080e;
+  --velvet-850: #250b13;
+  --velvet-800: #2f0f19;
+  --velvet-700: #3f1522;
+  --velvet-600: #541d2e;
+  --velvet-500: #70293f;
+  --velvet-border: rgba(233, 194, 114, 0.16);
+  --velvet-border-strong: rgba(233, 194, 114, 0.34);
+
+  /* Champagne gold accents */
+  --gold-300: #f7e4b2;
+  --gold-400: #ebd088;
+  --gold-500: #dfb55c;
+  --gold-600: #bc8e35;
+  --gold-700: #8f6720;
+
+  /* Warm ivory text harmonized with burgundy hue */
+  --ivory-100: #fbf4e9;
+  --ivory-200: #e7d8d3;
+  --ivory-300: #c3aab0;
+  --ivory-400: #997b83;
+
+  /* Semantic accents tuned to the burgundy-gold system */
+  --danger-bg: rgba(196, 54, 78, 0.18);
+  --danger-border: rgba(242, 108, 130, 0.45);
+  --danger-text: #ff9ead;
+
+  --success-bg: rgba(124, 178, 128, 0.16);
+  --success-border: rgba(160, 214, 162, 0.4);
+  --success-text: #bce8be;
+
+  /* Tinted shadows (never muddy gray) */
+  --shadow-card:
+    0 12px 32px -12px rgba(10, 2, 5, 0.72),
+    0 2px 8px -2px rgba(42, 8, 18, 0.55);
+  --shadow-elevated:
+    0 24px 64px -18px rgba(8, 1, 4, 0.85),
+    0 8px 24px -8px rgba(72, 16, 32, 0.5);
+  --shadow-gold:
+    0 18px 50px -14px rgba(223, 181, 92, 0.28),
+    0 6px 20px -6px rgba(14, 3, 7, 0.75);
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--velvet-950);
+    color: var(--ivory-100);
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    min-height: 100svh;
+  }
+
+  /* Keep focus rings clearly visible for keyboard navigation */
+  *:focus-visible {
+    outline: 2px solid var(--gold-400);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+
+  /* Prevent button label wrapping */
+  button {
+    white-space: nowrap;
+  }
+}
+
+/* Typography utilities */
+.font-display {
+  font-family: "Playfair Display", Georgia, serif;
+}
+
+.font-mono-slashed {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-variant-numeric: slashed-zero tabular-nums;
+}
+
+/* Hanging punctuation for ceremonial quotes */
+.hang-quotes {
+  hanging-punctuation: first last;
+  text-indent: -0.42em;
+  padding-left: 0.42em;
+}
+
+/* Eased multi-stop radial velvet backdrop (no harsh linear bands) */
+.velvet-backdrop {
+  background-color: var(--velvet-950);
+  background-image:
+    radial-gradient(
+      ellipse 80% 55% at 50% -10%,
+      rgba(128, 32, 58, 0.44) 0%,
+      rgba(104, 24, 46, 0.28) 26%,
+      rgba(68, 16, 31, 0.12) 54%,
+      rgba(28, 8, 14, 0.03) 78%,
+      rgba(20, 6, 10, 0) 100%
+    ),
+    radial-gradient(
+      ellipse 55% 45% at 88% 12%,
+      rgba(223, 181, 92, 0.1) 0%,
+      rgba(223, 181, 92, 0.04) 38%,
+      rgba(223, 181, 92, 0) 76%
+    ),
+    radial-gradient(
+      ellipse 60% 50% at 10% 95%,
+      rgba(96, 22, 44, 0.26) 0%,
+      rgba(62, 14, 28, 0.1) 48%,
+      rgba(20, 6, 10, 0) 100%
+    );
+}
+
+/* Eased scrim for photo overlays (smooth cubic-like stops, no hard seam) */
+.eased-scrim-bottom {
+  background: linear-gradient(
+    to top,
+    rgba(20, 6, 10, 0.96) 0%,
+    rgba(20, 6, 10, 0.86) 22%,
+    rgba(20, 6, 10, 0.56) 48%,
+    rgba(20, 6, 10, 0.22) 72%,
+    rgba(20, 6, 10, 0.05) 88%,
+    rgba(20, 6, 10, 0) 100%
+  );
+}
+
+/* Gold champagne gradient text */
+.text-gold-gradient {
+  background: linear-gradient(
+    135deg,
+    #fff1c9 0%,
+    #ebd088 32%,
+    #d4a348 64%,
+    #f6e1a7 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Soft-edged shimmer sweep for winner title */
+.shimmer-gold {
+  background: linear-gradient(
+    105deg,
+    #d8aa4d 0%,
+    #e8c776 34%,
+    #fff7dd 50%,
+    #e8c776 66%,
+    #d8aa4d 100%
+  );
+  background-size: 240% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmerSweep 3.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@keyframes shimmerSweep {
+  0% {
+    background-position: 120% 0;
+  }
+  100% {
+    background-position: -120% 0;
+  }
+}
+
+/* Organic edge glow for winner card */
+.winner-edge-glow {
+  position: relative;
+}
+
+.winner-edge-glow::before {
+  content: "";
+  position: absolute;
+  inset: -1.5px;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: conic-gradient(
+    from var(--glow-angle, 0deg),
+    rgba(235, 208, 136, 0.15) 0deg,
+    rgba(255, 241, 201, 0.9) 55deg,
+    rgba(223, 181, 92, 0.45) 120deg,
+    rgba(130, 36, 62, 0.25) 210deg,
+    rgba(235, 208, 136, 0.85) 300deg,
+    rgba(235, 208, 136, 0.15) 360deg
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  animation: rotateGlow 7s linear infinite;
+}
+
+@property --glow-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes rotateGlow {
+  to {
+    --glow-angle: 360deg;
+  }
+}
+
+/* Equalizer bars for YouTube music playback */
+@keyframes eqBar {
+  0%,
+  100% {
+    transform: scaleY(0.28);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.eq-bar {
+  transform-origin: bottom;
+  animation: eqBar 0.85s ease-in-out infinite;
+}
+
+/* Subtle velvet grain texture overlay */
+.velvet-grain {
+  background-image: radial-gradient(rgba(251, 244, 233, 0.03) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+/* Custom subtle burgundy scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--velvet-950);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--velvet-700);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--velvet-500);
+}
